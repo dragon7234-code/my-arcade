@@ -89,6 +89,8 @@
 1. 저장소를 내려받습니다: `git clone https://github.com/dragon7234-code/my-arcade.git`
 2. `index.html`을 더블클릭해 브라우저로 열고, 작품 카드의 ▶ 버튼을 누릅니다. 작품 HTML 파일을 바로 열어도 됩니다.
 
+지금까지 바뀐 내용은 [작업 기록 `CHANGELOG.md`](CHANGELOG.md)에 정리해 두었습니다.
+
 ## 그 밖의 폴더
 
 | 폴더 | 내용 |

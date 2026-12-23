@@ -5,3 +5,6 @@ __pycache__/
 .env
 .DS_Store
 Thumbs.db
+
+# 디자인 시안·참고 자료 (로컬 보관용, GitHub에 올리지 않음)
+design/

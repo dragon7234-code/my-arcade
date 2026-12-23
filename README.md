@@ -1,14 +1,30 @@
 # 🕹️ my-arcade
 
-클로드 코드와 함께 만든 브라우저 게임 모음입니다.
+클로드 코드와 함께 만든 브라우저 게임과 3D 작품 모음입니다.
 설치할 것이 없고, HTML 파일을 브라우저로 열면 바로 실행됩니다.
 
-| 작품 | 파일 | 한 줄 소개 |
-|---|---|---|
-| 👾 우주 벽돌깨기 | [`my-arcade/game.html`](my-arcade/game.html) | 벽돌깨기에 슈팅을 섞은 2D 아케이드 게임 |
-| 🏠 3D 우리 집 | [`my-arcade/home-3d.html`](my-arcade/home-3d.html) | 아파트 평면도를 3D로 옮겨 걸어 다니는 집 |
+## 포트폴리오 첫 화면
 
-처음 보는 분은 저장소 맨 위의 [`index.html`](index.html)(작품 소개 페이지)부터 열어 보세요.
+처음 보는 분은 저장소 맨 위의 [`index.html`](index.html)부터 열어 보세요. 모든 작품을 카드로 모아 둔 소개 페이지입니다.
+
+![포트폴리오 첫 화면](images/readme/home.webp)
+
+- **밝고 따뜻한 디자인:** 크림색 바탕에 노을빛 그라데이션, 제목에는 노란 형광펜 밑줄을 그었습니다.
+- **작품 카드 4장:** 실제 게임 화면을 캡처한 썸네일과 ▶ 플레이 버튼이 있습니다. 작품마다 포인트 색(주황·하늘·초록·장미)이 다릅니다.
+- **방명록:** 소감을 남기면 브라우저에 저장되어 새로고침해도 남아 있습니다.
+- **공통 상단 메뉴:** 모든 작품 페이지 위에 같은 메뉴(`common/`)가 떠서 첫 화면으로 쉽게 돌아올 수 있습니다.
+- **접근성:** 글자와 바탕의 대비를 WCAG 기준(본문 4.5 : 1) 이상으로 맞췄고, 움직임 줄이기 설정을 켜면 애니메이션이 꺼집니다.
+
+## 작품
+
+| | 작품 | 파일 | 한 줄 소개 |
+|---|---|---|---|
+| <img src="images/works/dungeon.webp" width="200" alt="던전 수집가 화면"> | 🏺 던전 수집가 | [`3d-arcade/index.html`](3d-arcade/index.html) | 아라비안 궁전 지하 감옥을 3인칭으로 탐험하는 3D 미니 RPG |
+| <img src="images/works/breakout.webp" width="200" alt="우주 벽돌깨기 화면"> | 👾 우주 벽돌깨기 | [`my-arcade/game.html`](my-arcade/game.html) | 벽돌깨기에 슈팅을 섞은 2D 아케이드 게임 |
+| <img src="images/works/home3d.webp" width="200" alt="3D 우리 집 화면"> | 🏠 3D 우리 집 | [`my-arcade/home-3d.html`](my-arcade/home-3d.html) | 아파트 평면도를 3D로 옮겨 걸어 다니는 집 |
+| <img src="images/works/first.webp" width="200" alt="첫 페이지 화면"> | 👋 첫 페이지와 자기소개 | [`first-test/index.html`](first-test/index.html) | 계절이 바뀌며 눈·꽃잎·낙엽이 날리는 인사 페이지와 자기소개 |
+
+아래에서는 `my-arcade/` 폴더의 두 작품을 자세히 소개합니다. 던전 수집가는 [기획 메모 `PLAN.md`](3d-arcade/PLAN.md)를 참고하세요.
 
 ---
 
@@ -71,14 +87,13 @@
 ## 실행 방법
 
 1. 저장소를 내려받습니다: `git clone https://github.com/dragon7234-code/my-arcade.git`
-2. `my-arcade/game.html` 또는 `my-arcade/home-3d.html`을 더블클릭해 브라우저로 엽니다.
+2. `index.html`을 더블클릭해 브라우저로 열고, 작품 카드의 ▶ 버튼을 누릅니다. 작품 HTML 파일을 바로 열어도 됩니다.
 
 ## 그 밖의 폴더
 
 | 폴더 | 내용 |
 |---|---|
-| `3d-arcade/` | 아라비안 궁전 지하 감옥을 탐험하는 3D 미니 RPG |
+| `common/` | 모든 페이지가 함께 쓰는 상단 메뉴 (`site-nav.css`, `site-nav.js`) |
+| `images/` | 작품 썸네일(`works/`, 실제 화면 16:9 캡처)과 README용 이미지(`readme/`) |
 | `xmas_card/` | 크리스마스 카드 웹페이지와 영상 |
-| `first-test/` | 클로드 코드로 처음 만든 연습 페이지 |
 | `config_ch_tool/` | 네트워크 장비 설정 변환 도구 |
-| `common/` | 모든 페이지가 함께 쓰는 상단 메뉴 |

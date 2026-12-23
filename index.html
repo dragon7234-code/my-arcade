@@ -219,6 +219,35 @@
     .card:hover, .card:focus-within, .play:hover, .submit:hover { transform: none; }
     .card:hover .thumb img { transform: none; }
   }
+
+  /* ── 휴대폰으로 보기 QR (화면 오른쪽에 붙음) ── */
+  .qr-dock {
+    position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 900;
+    display: flex; align-items: center;
+  }
+  .qr-tab {
+    writing-mode: vertical-rl; padding: 14px 8px; border-radius: 12px 0 0 12px;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 1px;
+    box-shadow: -2px 4px 14px rgba(120, 80, 40, .18);
+  }
+  .qr-tab:hover { background: #a9441f; }
+  .qr-card {
+    position: relative; width: 148px; margin-right: 16px; padding: 14px 14px 12px; text-align: center;
+    background: var(--card); border-radius: 18px;
+    box-shadow: 0 2px 0 var(--line), 0 14px 30px rgba(120, 80, 40, .14);
+  }
+  .qr-card img { display: block; width: 120px; height: 120px; image-rendering: pixelated; border-radius: 6px; }
+  .qr-card b { display: block; font-size: 14px; margin-top: 8px; }
+  .qr-card small { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .qr-close {
+    position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%;
+    background: none; color: var(--muted); font-size: 16px; line-height: 24px;
+  }
+  .qr-close:hover { background: var(--soft); color: var(--text); }
+  .qr-dock[data-open="true"] .qr-tab { display: none; }
+  .qr-dock[data-open="false"] .qr-card, .qr-dock[data-open="false"] .qr-close { display: none; }
+  /* 스마트폰에서는 이미 휴대폰으로 보고 있으므로 숨김 */
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) { .qr-dock { display: none; } }
 </style>
 </head>
 <body>
@@ -364,6 +393,18 @@
 
 <footer>© 2026 · 클로드 코드와 함께 한 걸음씩 · <a href="#about">맨 위로 ↑</a></footer>
 
+<!-- 휴대폰으로 보기: 사이트 주소 QR 코드 (넓은 화면은 펼침, 좁은 화면은 탭만) -->
+<aside class="qr-dock" id="qrDock" data-open="false" aria-label="휴대폰으로 보기">
+  <button class="qr-tab" type="button" aria-controls="qrCard" aria-expanded="false">📱 휴대폰으로 보기</button>
+  <div class="qr-card" id="qrCard">
+    <button class="qr-close" type="button" aria-label="QR 코드 닫기">×</button>
+    <img src="images/qr/site.svg" width="120" height="120"
+      alt="이 사이트 주소(dragon7234-code.github.io/my-arcade)로 가는 QR 코드">
+    <b>휴대폰으로 보기</b>
+    <small>카메라로 찍으면<br>바로 열려요</small>
+  </div>
+</aside>
+
 <script>
   const KEY = 'claude-study-guestbook';
   const form = document.getElementById('gbForm');
@@ -443,6 +484,17 @@
   document.querySelectorAll(".card.enter").forEach(card => {
     card.addEventListener("animationend", () => card.classList.remove("enter"), { once: true });
   });
+
+  // QR 코드: 본문 옆 여백이 넉넉한 넓은 화면(1400px 이상)에서는 처음부터 펼쳐 둠
+  const qrDock = document.getElementById('qrDock');
+  const qrTab = qrDock.querySelector('.qr-tab');
+  function setQr(open) {
+    qrDock.dataset.open = open;
+    qrTab.setAttribute('aria-expanded', open);
+  }
+  setQr(matchMedia('(min-width: 1400px)').matches);
+  qrTab.addEventListener('click', () => { setQr(true); qrDock.querySelector('.qr-close').focus(); });
+  qrDock.querySelector('.qr-close').addEventListener('click', () => { setQr(false); qrTab.focus(); });
 </script>
 </body>
 </html>

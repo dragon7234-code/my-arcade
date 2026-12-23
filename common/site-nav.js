@@ -13,7 +13,7 @@
     ['about', '소개', root + 'index.html#about'],
     ['works', '작품', root + 'index.html#works'],
     ['guestbook', '방명록', root + 'index.html#guestbook'],
-    ['intro', '자기소개 페이지', root + 'first-test/intro.html'],
+    ['intro', '자기소개<span class="sn-long"> 페이지</span>', root + 'first-test/intro.html'],  // 모바일에서는 "자기소개"만
   ];
 
   const bar = document.createElement('div');
@@ -22,7 +22,7 @@
   bar.setAttribute('aria-label', '공통 메뉴');
   bar.innerHTML =
     '<div class="sn-inner">' +
-      '<a class="sn-logo" href="' + root + 'index.html#about">🌱 <span>클로드 코드</span><b> 스터디</b></a>' +
+      '<a class="sn-logo" href="' + root + 'index.html#about" aria-label="클로드 코드 스터디 첫 화면">🌱 <span>클로드 코드</span><b> 스터디</b></a>' +
       '<ul class="sn-menu">' +
         items.map(([id, label, href]) =>
           '<li><a href="' + href + '"' + (id === current ? ' aria-current="page"' : '') + '>' + label + '</a></li>'

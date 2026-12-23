@@ -15,9 +15,11 @@
   max-width: 1104px; height: 100%; margin: 0 auto; padding: 0 32px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.sn-logo { font-weight: 800; font-size: 17px; text-decoration: none; color: #3a2e25; white-space: nowrap; }
+/* 로고는 줄어들지 않게 고정 (줄어들면 글자가 메뉴 밑으로 겹쳐 보임) */
+.sn-logo { flex: none; font-weight: 800; font-size: 17px; text-decoration: none; color: #3a2e25; white-space: nowrap; }
 .sn-logo span { color: #c4532f; }
 .sn-menu { list-style: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.sn-menu li { flex: none; }
 .sn-menu::-webkit-scrollbar { display: none; }
 .sn-menu a {
   display: block; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
@@ -33,7 +35,18 @@ html.sn-flow body { padding-top: var(--sn-h); }
 
 @media (max-width: 640px) {
   :root { --sn-h: 50px; }
-  .sn-inner { padding: 0 12px; }
-  .sn-logo b { display: none; }
-  .sn-menu a { padding: 6px 10px; font-size: 14px; }
+  .sn-inner { padding: 0 12px; gap: 8px; }
+  .sn-logo { font-size: 16px; }
+  .sn-logo b, .sn-long { display: none; }
+  .sn-menu { gap: 2px; }
+  .sn-menu a { padding: 6px 8px; font-size: 14px; }
+}
+/* 360~370px 폭 휴대폰: 메뉴 4개가 한 줄에 다 들어가도록 조금 더 촘촘하게 */
+@media (max-width: 370px) {
+  .sn-logo { font-size: 15px; }
+  .sn-menu a { padding: 6px 6px; }
+}
+/* 아주 좁은 화면: 로고는 새싹 아이콘만 */
+@media (max-width: 359px) {
+  .sn-logo span { display: none; }
 }

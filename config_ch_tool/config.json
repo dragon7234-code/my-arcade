@@ -1,0 +1,14 @@
+{
+  "service_name": "Smart Change Network",
+  "tagline": "이기종 네트워크 장비 설정 자동 변환 서비스",
+  "company": "smart change",
+  "email": "s_chang@smartchange.com",
+  "compliance": [
+    "업로드한 설정은 변환 처리에만 사용하며 서버에 저장하지 않습니다.",
+    "비밀번호·SNMP 커뮤니티 등 민감정보는 기본으로 마스킹됩니다.",
+    "AI 모드는 민감정보를 마스킹한 뒤 외부 AI API로 전송하므로, 사내 보안 정책 승인 후 사용하세요.",
+    "개인정보 보호법·정보통신망법을 준수하며 개인정보를 수집하지 않습니다.",
+    "변환 결과는 Best-effort 참고 자료이며, 장비 적용 전 검토 책임은 사용자에게 있습니다.",
+    "Cisco, Juniper, Arista, Huawei, HPE Aruba 등 제조사 명칭과 상표는 각 소유자의 자산입니다."
+  ]
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자기소개 | AI 자동화를 배우는 직장인</title>
+  <link rel="stylesheet" href="../common/site-nav.css">
+  <script src="../common/site-nav.js" data-root="../" data-current="intro"></script>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #fffdf8;
+      --line: #ece3d3;
+      --text: #3b3329;
+      --muted: #7a6e5f;
+      --accent: #c0814a;
+      --accent-soft: #f4e6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 72px 24px 56px;
+    }
+
+    /* 상단 한 줄 소개 */
+    header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(30px, 5.5vw, 46px);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .sub {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* 섹션 공통 */
+    section { margin-bottom: 56px; }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* 관심 분야 카드 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 2px 10px rgba(120, 90, 50, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(120, 90, 50, 0.14);
+      border-color: var(--accent-soft);
+    }
+    .card { perspective: 600px; }
+
+    /* 아이콘 타일: 평소엔 납작, 호버 시 3D로 기울며 떠오름 */
+    .card .icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fbeedd, #efd9bf);
+      box-shadow: 0 2px 4px rgba(120, 90, 50, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(.2, .8, .3, 1.3),
+                  box-shadow 0.4s ease, font-size 0.4s ease;
+    }
+    .card:hover .icon {
+      font-size: 34px;
+      transform: rotateX(18deg) rotateY(-22deg) translateZ(24px) scale(1.12);
+      box-shadow:
+        inset 2px 2px 3px rgba(255, 255, 255, 0.8),
+        inset -3px -3px 6px rgba(160, 110, 60, 0.25),
+        6px 6px 0 #e3c7a4,
+        12px 16px 24px rgba(120, 80, 40, 0.28);
+      filter: drop-shadow(0 4px 3px rgba(90, 60, 30, 0.25));
+    }
+
+    /* 카드 제목: 호버 시 강조색 + 밑줄 하이라이트 */
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      display: inline;
+      background: linear-gradient(transparent 62%, var(--accent-soft) 62%) no-repeat;
+      background-size: 0% 100%;
+      transition: color 0.3s ease, background-size 0.4s ease, font-size 0.3s ease;
+    }
+    .card h3 + p { margin-top: 10px; }
+    .card:hover h3 {
+      color: var(--accent);
+      font-size: 19px;
+      font-weight: 800;
+      background-size: 100% 100%;
+    }
+    .card:hover p { color: var(--text); }
+    .card p { transition: color 0.3s ease; }
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* 연락처 */
+    .contact {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .contact p.lead {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .contact ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .contact li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .contact .label {
+      min-width: 72px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .contact a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--line);
+    }
+    .contact a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <!-- 상단 한 줄 소개 -->
+    <header>
+      <div class="avatar" aria-hidden="true">🌱</div>
+      <span class="eyebrow">비개발자 · AI 자동화 학습 중</span>
+      <h1>반복 업무를 줄이고 싶어서<br /><em>AI 자동화</em>를 배우는 직장인입니다.</h1>
+      <p class="sub">코드는 낯설지만, 오늘 하루 10분을 아끼는 작은 자동화부터 차근차근 만들어 가고 있어요.</p>
+    </header>
+
+    <!-- 관심 분야 카드 3개 -->
+    <section>
+      <h2>관심 분야</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">⚙️</div>
+          <h3>업무 자동화</h3>
+          <p>보고서 정리, 메일 분류, 엑셀 취합처럼 매일 반복되는 일을 AI와 노코드 도구로 덜어내는 방법을 찾고 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💬</div>
+          <h3>프롬프트 활용</h3>
+          <p>AI에게 원하는 결과를 정확히 얻기 위한 질문법과, 업무에 바로 쓰는 프롬프트 템플릿을 모으고 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📚</div>
+          <h3>비개발자의 기록</h3>
+          <p>처음 배우며 막혔던 부분과 해결한 과정을 쉽게 정리해, 같은 고민을 하는 분들과 나누고 싶어요.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section>
+      <h2>연락처</h2>
+      <div class="contact">
+        <p class="lead">함께 배우거나 자동화 아이디어를 나누고 싶다면 편하게 연락 주세요.</p>
+        <ul>
+          <li><span class="label">이메일</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><span class="label">블로그</span><a href="https://example.com" target="_blank" rel="noopener">example.com</a></li>
+          <li><span class="label">링크드인</span><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/your-id</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>© 2026 · 오늘도 한 걸음씩 자동화 중</footer>
+  </main>
+</body>
+</html>

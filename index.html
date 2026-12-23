@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 작품 포트폴리오 | 클로드 코드 스터디</title>
+<link rel="stylesheet" href="common/site-nav.css">
+<style>
+  :root {
+    --bg: #faf6ee;
+    --surface: #fffdf8;
+    --line: #ece3d3;
+    --text: #3b3329;
+    --muted: #7a6e5f;
+    --accent: #c0814a;
+    --accent-dark: #a06a38;
+    --accent-soft: #f4e6d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── 소개 ── */
+  .hero { padding: 72px 0 56px; }
+  .badge {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-dark); font-size: 14px; font-weight: 600;
+  }
+  .hero h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.35; margin: 16px 0 14px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 17px; max-width: 640px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 18px; min-width: 120px;
+  }
+  .stat b { display: block; font-size: 22px; color: var(--accent-dark); }
+  .stat small { color: var(--muted); font-size: 13px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tags span { font-size: 14px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+
+  section { scroll-margin-top: 70px; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: 26px; }
+  .section-head p { color: var(--muted); }
+
+  /* ── 작품 카드 ── */
+  .works { padding: 40px 0 64px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 2px 6px rgba(90, 60, 30, .05);
+    transition: transform .35s cubic-bezier(.2, .8, .3, 1.2), box-shadow .35s ease, border-color .35s ease;
+  }
+  /* 처음에 하나씩 아래에서 부드럽게 나타남 (--i: 카드 순서) */
+  .card.enter { animation: cardIn .7s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .15s + .1s); }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* 마우스를 올리면 살짝 떠오름 */
+  .card:hover, .card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 36px rgba(90, 60, 30, .16);
+    border-color: #e2cdb0;
+  }
+  .thumb .emoji { transition: transform .35s cubic-bezier(.2, .8, .3, 1.2); }
+  .card:hover .emoji { transform: translateY(-4px) scale(1.08); }
+  .thumb { height: 170px; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .thumb .emoji { font-size: 64px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); position: relative; }
+  .t-dungeon { background: radial-gradient(circle at 50% 70%, #f0c060 0, #b0602a 18%, #2a2050 55%, #0a0c22 100%); }
+  .t-dungeon::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, transparent 2px 4px);
+  }
+  .t-hello { background: linear-gradient(90deg, #dde8f2 0 25%, #fbe3ec 25% 50%, #d9f0d4 50% 75%, #f7dcc0 75%); }
+  .t-arcade { background: #0f111a; }
+  .t-arcade::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#ffd166 1px, transparent 1.5px);
+    background-size: 38px 38px, 57px 57px; background-position: 0 0, 19px 25px; opacity: .6;
+  }
+  .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .folder { font-family: Consolas, monospace; font-size: 13px; color: var(--muted); }
+  .card h3 { font-size: 20px; margin: 2px 0 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px; }
+  .chips span { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); }
+  .files { list-style: none; border-top: 1px dashed var(--line); padding-top: 12px; margin-top: auto; }
+  .files li + li { margin-top: 6px; }
+  .files a {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    text-decoration: none; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+    font-size: 14px; background: var(--bg);
+  }
+  .files a:hover, .files a:focus-visible { border-color: var(--accent); color: var(--accent-dark); }
+  .files code { font-size: 12px; color: var(--muted); }
+  .files a.doc { background: transparent; }
+
+  /* ── 방명록 ── */
+  .guest { padding: 40px 0 72px; }
+  .guest-box { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 760px) { .guest-box { grid-template-columns: 1fr; } }
+  form {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+    position: sticky; top: 80px;
+  }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  input, textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg);
+    margin-bottom: 14px;
+  }
+  textarea { resize: vertical; min-height: 110px; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .count { float: right; font-weight: 400; color: var(--muted); font-size: 12px; }
+  button {
+    font: inherit; cursor: pointer; border: 0; border-radius: 10px;
+  }
+  .submit { width: 100%; padding: 11px; background: var(--accent); color: #fff; font-weight: 700; }
+  .submit:hover { background: var(--accent-dark); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .entries { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .entry {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px;
+    animation: pop .3s ease;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+  .entry header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 14px; flex: none;
+  }
+  .entry strong { font-size: 15px; }
+  .entry time { font-size: 12px; color: var(--muted); }
+  .entry .del { margin-left: auto; background: none; color: var(--muted); font-size: 13px; padding: 2px 8px; }
+  .entry .del:hover { color: #c0392b; }
+  .entry p { white-space: pre-wrap; font-size: 15px; padding-left: 42px; }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; border: 1px dashed var(--line); border-radius: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .card.enter, .entry, .thumb .emoji { transition: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 공통 메뉴: common/site-nav.js가 모든 페이지에 똑같이 넣어 줌 -->
+<script src="common/site-nav.js" data-root=""></script>
+
+<main>
+  <!-- 내 소개 -->
+  <section class="hero" id="about">
+    <div class="wrap">
+      <span class="badge">비개발자 · AI 자동화 학습 중</span>
+      <h1>반복 업무를 줄이고 싶어서<br><em>AI와 함께 코드를 배우는</em> 직장인입니다.</h1>
+      <p>코드는 아직 낯설지만, 클로드 코드에게 말로 설명하며 하나씩 만들어 보고 있어요.
+        인사 페이지에서 시작해 브라우저 게임과 3D 던전까지, 지금까지 만든 것들을 이곳에 모았습니다.</p>
+      <div class="stats">
+        <div class="stat"><b>3</b><small>프로젝트 폴더</small></div>
+        <div class="stat"><b>5</b><small>완성한 HTML 페이지</small></div>
+        <div class="stat"><b>2</b><small>정리한 기획·노트</small></div>
+      </div>
+      <div class="tags">
+        <span>⚙️ 업무 자동화</span><span>💬 프롬프트 활용</span><span>🎮 브라우저 게임</span><span>🧊 Three.js 3D</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 작품 카드 -->
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>작품</h2>
+        <p>폴더별로 묶었어요. 파일 이름을 누르면 바로 열립니다.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card enter" style="--i:0">
+          <div class="thumb t-dungeon"><span class="emoji" aria-hidden="true">🏺</span></div>
+          <div class="card-body">
+            <span class="folder">📁 3d-arcade/</span>
+            <h3>던전 수집가</h3>
+            <p>80년대 PC 게임 느낌의 아라비안 궁전 지하 감옥을 3인칭으로 탐험하는 3D 미니 RPG.
+              금화와 루비를 모으고, 전갈·미라를 물리치고, 보스 모래 골렘을 쓰러뜨려 탈출해요.</p>
+            <div class="chips"><span>3D RPG</span><span>픽셀 아트</span><span>보스전</span><span>칩튠 효과음</span></div>
+            <ul class="files">
+              <li><a href="3d-arcade/index.html">▶ 게임 플레이 <code>index.html</code></a></li>
+              <li><a class="doc" href="3d-arcade/PLAN.md">📝 기획 메모 <code>PLAN.md</code></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card enter" style="--i:1">
+          <div class="thumb t-hello"><span class="emoji" aria-hidden="true">👋</span></div>
+          <div class="card-body">
+            <span class="folder">📁 first-test/</span>
+            <h3>첫 페이지와 자기소개</h3>
+            <p>클로드 코드로 처음 만든 페이지예요. 겨울→봄→여름→가을로 배경이 바뀌고 눈·꽃잎·낙엽이 날리는 인사 화면과,
+              관심 분야를 정리한 자기소개 페이지가 있어요.</p>
+            <div class="chips"><span>첫 작품</span><span>계절 애니메이션</span><span>시계</span><span>자기소개</span></div>
+            <ul class="files">
+              <li><a href="first-test/index.html">▶ 안녕하세요, 클로드코드! <code>index.html</code></a></li>
+              <li><a href="first-test/intro.html">▶ 자기소개 <code>intro.html</code></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card enter" style="--i:2">
+          <div class="thumb t-arcade"><span class="emoji" aria-hidden="true">👾</span></div>
+          <div class="card-body">
+            <span class="folder">📁 my-arcade/</span>
+            <h3>우주 벽돌깨기 &amp; 3D 우리 집</h3>
+            <p>벽돌깨기에 슈팅을 섞은 아케이드 게임(아이템 6종, 최고 점수 저장, 합성 효과음)과,
+              평면도를 보고 방·창문·발코니까지 3D로 지어 걸어 다닐 수 있게 만든 우리 집이에요.</p>
+            <div class="chips"><span>아케이드</span><span>Web Audio</span><span>localStorage</span><span>3D 공간</span></div>
+            <ul class="files">
+              <li><a href="my-arcade/game.html">▶ 우주 벽돌깨기 <code>game.html</code></a></li>
+              <li><a href="my-arcade/home-3d.html">▶ 3D 우리 집 <code>home-3d.html</code></a></li>
+              <li><a class="doc" href="my-arcade/NOTES.md">📝 게임 설명서 <code>NOTES.md</code></a></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 방명록 -->
+  <section class="guest" id="guestbook">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>방명록</h2>
+        <p>작품을 둘러본 소감을 남겨 주세요. 😊</p>
+      </div>
+      <div class="guest-box">
+        <form id="gbForm">
+          <label for="nick">닉네임</label>
+          <input id="nick" maxlength="20" placeholder="예: 벽돌깨기고수" required autocomplete="nickname">
+          <label for="msg">소감 <span class="count" id="count">0 / 300</span></label>
+          <textarea id="msg" maxlength="300" placeholder="어떤 작품이 제일 재미있었나요?" required></textarea>
+          <button class="submit" type="submit">남기기</button>
+          <p class="hint">글은 이 브라우저에 저장되어 새로고침해도 남아 있어요.</p>
+        </form>
+        <div>
+          <ul class="entries" id="entries"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 · 클로드 코드와 함께 한 걸음씩 · <a href="#about">맨 위로 ↑</a></footer>
+
+<script>
+  const KEY = 'claude-study-guestbook';
+  const form = document.getElementById('gbForm');
+  const nick = document.getElementById('nick');
+  const msg = document.getElementById('msg');
+  const count = document.getElementById('count');
+  const list = document.getElementById('entries');
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+  }
+  function save(items) {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {}
+  }
+  function fmt(t) {
+    const d = new Date(t);
+    return d.toLocaleDateString('ko-KR') + ' ' + d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function render() {
+    const items = load();
+    list.replaceChildren();
+    if (!items.length) {
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = '아직 남겨진 글이 없어요. 첫 방문 소감을 남겨 주세요!';
+      list.append(li);
+      return;
+    }
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'entry';
+      const head = document.createElement('header');
+      const av = document.createElement('span');
+      av.className = 'avatar';
+      av.textContent = [...item.nick][0] || '?';
+      const name = document.createElement('strong');
+      name.textContent = item.nick;
+      const time = document.createElement('time');
+      time.dateTime = new Date(item.t).toISOString();
+      time.textContent = fmt(item.t);
+      const del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.textContent = '삭제';
+      del.setAttribute('aria-label', item.nick + '님의 글 삭제');
+      del.onclick = () => {
+        if (!confirm('이 글을 삭제할까요?')) return;
+        save(load().filter(x => x.t !== item.t));
+        render();
+      };
+      head.append(av, name, time, del);
+      const p = document.createElement('p');
+      p.textContent = item.msg;
+      li.append(head, p);
+      list.append(li);
+    });
+  }
+
+  msg.addEventListener('input', () => { count.textContent = msg.value.length + ' / 300'; });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = nick.value.trim(), m = msg.value.trim();
+    if (!n || !m) return;
+    const items = load();
+    items.unshift({ nick: n, msg: m, t: Date.now() });
+    save(items);
+    msg.value = '';
+    count.textContent = '0 / 300';
+    render();
+  });
+
+  render();
+
+  // 카드 등장 애니메이션이 끝나면 클래스를 지워, 마우스 올림(떠오르기) 효과가 바로 먹히게 함
+  document.querySelectorAll(".card.enter").forEach(card => {
+    card.addEventListener("animationend", () => card.classList.remove("enter"), { once: true });
+  });
+</script>
+</body>
+</html>

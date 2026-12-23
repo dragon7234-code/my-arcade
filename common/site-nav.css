@@ -1,0 +1,37 @@
+/* 모든 페이지가 함께 쓰는 상단 메뉴 (포트폴리오 index.html과 같은 분위기) */
+:root { --sn-h: 56px; }
+.sn-bar, .sn-bar * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+.sn-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--sn-h);
+  background: rgba(250, 246, 238, .92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #ece3d3;
+  font: 15px/1.4 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color: #3b3329;
+  word-break: keep-all;
+}
+.sn-inner {
+  max-width: 1040px; height: 100%; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.sn-logo { font-weight: 800; font-size: 17px; text-decoration: none; color: #3b3329; white-space: nowrap; }
+.sn-logo span { color: #c0814a; }
+.sn-menu { list-style: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.sn-menu::-webkit-scrollbar { display: none; }
+.sn-menu a {
+  display: block; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+  text-decoration: none; color: #7a6e5f; font-size: 15px;
+}
+.sn-menu a:hover, .sn-menu a:focus-visible { background: #f4e6d4; color: #a06a38; }
+.sn-menu a[aria-current="page"] { background: #c0814a; color: #fff; }
+
+/* 일반 페이지: 메뉴 높이만큼 본문을 내림 */
+html.sn-flow body { padding-top: var(--sn-h); }
+
+@media (max-width: 640px) {
+  :root { --sn-h: 50px; }
+  .sn-inner { padding: 0 12px; }
+  .sn-logo b { display: none; }
+  .sn-menu a { padding: 6px 10px; font-size: 14px; }
+}

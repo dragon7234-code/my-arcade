@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2747">
+  <meta name="description" content="Smart Change Network — 이기종 네트워크 장비 설정 자동 변환 서비스">
+  <title>Smart Change Network</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- ───────────── HEADER ───────────── -->
+  <header class="site-header">
+    <div class="banner">
+      <div class="banner-inner">
+        <span class="logo" aria-hidden="true">SCN</span>
+        <div>
+          <h1 class="brand">Smart Change Network</h1>
+          <p class="tagline" id="tagline">이기종 네트워크 장비 설정 자동 변환 서비스</p>
+        </div>
+      </div>
+    </div>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#migration" class="menu-item" data-page="migration">장비 마이그레이션</a>
+      <a href="#guide" class="menu-item" data-page="guide">설명서</a>
+      <a href="#wiki" class="menu-item" data-page="wiki">NW Wiki</a>
+    </nav>
+  </header>
+
+  <!-- ───────────── MAIN ───────────── -->
+  <main class="site-main">
+
+    <!-- 장비 마이그레이션 -->
+    <section id="page-migration" class="page" aria-labelledby="t-migration">
+      <h2 id="t-migration" class="page-title">장비 마이그레이션</h2>
+      <p class="page-desc">변경 전 장비 설정을 넣고 변경할 벤더를 고르면, 공식 매뉴얼 기준 규칙으로 변환한 Best-effort 설정과 근거를 보여 줍니다.</p>
+
+      <div class="split">
+        <article class="card">
+          <div class="card-head">
+            <h3>① 변경 전 장비</h3>
+            <select id="src-vendor" aria-label="변경 전 벤더">
+              <option value="auto">자동 감지</option>
+            </select>
+          </div>
+          <textarea id="src-config" class="code" spellcheck="false"
+            placeholder="show running-config (Junos: show configuration | display set) 결과를 붙여 넣거나 파일을 여세요."></textarea>
+          <div class="card-foot">
+            <button type="button" class="btn ghost" id="btn-sample">샘플 불러오기</button>
+            <label class="btn ghost file-btn">파일 열기<input type="file" id="src-file" accept=".txt,.cfg,.conf,.log" hidden></label>
+            <button type="button" class="btn primary" id="btn-convert">변환 실행 →</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>② 변경 후 장비</h3>
+            <select id="tgt-vendor" aria-label="변경할 벤더"></select>
+          </div>
+          <div class="options">
+            <label><input type="checkbox" id="opt-mask" checked> 민감정보 마스킹</label>
+            <label class="ai-opt" title=""><input type="checkbox" id="opt-ai"> AI 웹 근거 보강 (매뉴얼·Q&amp;A·블로그·커뮤니티)</label>
+          </div>
+          <textarea id="tgt-config" class="code" spellcheck="false" placeholder="변환 결과가 여기에 표시됩니다. 직접 수정할 수도 있습니다."></textarea>
+          <div class="card-foot">
+            <span class="status" id="convert-status" role="status"></span>
+            <button type="button" class="btn ghost" id="btn-copy">복사</button>
+            <button type="button" class="btn ghost" id="btn-download">다운로드</button>
+          </div>
+        </article>
+      </div>
+
+      <article class="card report" id="report" hidden>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-tab="summary">변환 요약 (CoD)</button>
+          <button role="tab" class="tab" data-tab="mapping">포트 매핑</button>
+          <button role="tab" class="tab" data-tab="unsupported">미지원 항목</button>
+          <button role="tab" class="tab" data-tab="refs">참고 자료</button>
+          <button role="tab" class="tab" data-tab="ai" id="tab-ai" hidden>AI 보강</button>
+        </div>
+        <div class="tab-panel" data-panel="summary"></div>
+        <div class="tab-panel" data-panel="mapping" hidden></div>
+        <div class="tab-panel" data-panel="unsupported" hidden></div>
+        <div class="tab-panel" data-panel="refs" hidden></div>
+        <div class="tab-panel" data-panel="ai" hidden></div>
+      </article>
+    </section>
+
+    <!-- 설명서 -->
+    <section id="page-guide" class="page" aria-labelledby="t-guide" hidden>
+      <h2 id="t-guide" class="page-title">설명서</h2>
+
+      <article class="card prose">
+        <h3>서비스 취지</h3>
+        <p>노후 네트워크 장비를 교체할 때 기존 장비와 신규 장비의 제조사가 다르면, 엔지니어가 설정을 한 줄씩 새 문법으로 다시 써야 합니다.
+          Smart Change Network는 이 작업을 자동화해 <strong>교체 준비 시간을 줄이고, 누락·오타로 인한 장애를 막는 것</strong>을 목표로 합니다.</p>
+
+        <h3>사용 방법</h3>
+        <ol class="steps">
+          <li><strong>장비 마이그레이션</strong> 메뉴에서 변경 전 벤더를 고릅니다. 모르면 <em>자동 감지</em>를 그대로 둡니다.</li>
+          <li>기존 장비의 <code>show running-config</code> 결과를 붙여 넣거나 파일을 엽니다. Junos는 <code>show configuration | display set</code> 형식을 넣습니다.</li>
+          <li>변경할 벤더를 고르고 <strong>변환 실행</strong>을 누릅니다.</li>
+          <li>오른쪽 결과와 아래 <strong>변환 요약·포트 매핑·미지원 항목</strong>을 검토합니다. 포트 매핑은 표에서 고친 뒤 다시 변환할 수 있습니다.</li>
+          <li><code>&lt;PASSWORD_재설정&gt;</code>, <code>&lt;SNMP_COMMUNITY&gt;</code> 같은 자리표시자를 실제 값으로 바꾼 뒤, 점검 시간에 적용합니다.</li>
+        </ol>
+
+        <h3>변환 원리</h3>
+        <p>원본 설정을 벤더 중립 <strong>중간 모델(IR)</strong>로 구조화한 뒤, 대상 벤더 문법으로 다시 생성합니다.
+          원본의 모든 라인은 <em>변환 / 무시(주석·기본값) / 미지원</em>으로 분류되어 누락 없이 리포트됩니다.
+          변환 요약에는 판단 과정을 짧은 초안 단계(CoD, Chain-of-Draft)로 보여 줍니다.</p>
+
+        <h3>지원 범위</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>구분</th><th>내용</th></tr></thead>
+            <tbody>
+              <tr><td>벤더</td><td>Cisco IOS/IOS-XE, Cisco NX-OS, Arista EOS, Juniper Junos(set), Huawei VRP, HPE Aruba AOS-CX</td></tr>
+              <tr><td>자동 변환</td><td>hostname, DNS, NTP, Syslog, SNMP, 로컬 계정, SSH, 배너, STP 모드, VLAN, Access/Trunk, LACP, SVI, Loopback, 관리 IP, 정적 경로, Edge 포트, MTU</td></tr>
+              <tr><td>OSPF</td><td>프로세스·router-id, 영역별 network 문 ↔ 인터페이스 단위 활성화 상호 변환, passive(기본값 포함), cost, point-to-point, 재분배(connected·static·bgp), default-information originate</td></tr>
+              <tr><td>BGP</td><td>AS·router-id, iBGP/eBGP 이웃(remote-as, description, update-source, ebgp-multihop, next-hop-self, 인증키 자리표시), network 광고, 재분배(connected·static·ospf). Junos 는 group·export 정책으로 생성</td></tr>
+              <tr><td>리포트만</td><td>VRF, route-map·prefix-list 정책 조건, OSPF 인증·스텁 영역, EIGRP·RIP·IS-IS, QoS, ACL 등 → 미지원 항목으로 표시 (AI 보강 또는 NW Wiki 참고)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>AI 웹 근거 보강 (선택)</h3>
+        <p>서버를 AI 모드로 실행하면, 규칙으로 변환하지 못한 항목을 Claude가 벤더 공식 매뉴얼, Q&amp;A 게시판, 블로그, 커뮤니티를 웹 검색해 보완합니다.
+          결과에는 추론 요약(CoT), 초안 단계(CoD), 출처 링크가 함께 표시됩니다. 설정은 민감정보를 마스킹한 뒤 전송됩니다.</p>
+
+        <h3>주의사항</h3>
+        <ul>
+          <li>변환 결과는 <strong>Best-effort 참고 자료</strong>입니다. 운영 장비에 적용하기 전에 반드시 검토하세요.</li>
+          <li>비밀번호 해시는 벤더 간 호환되지 않습니다. 계정 비밀번호는 새로 설정하세요.</li>
+          <li>OS 버전과 모델에 따라 명령어가 다를 수 있습니다. Junos는 <code>commit confirmed</code>로 적용하는 것을 권장합니다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- NW Wiki -->
+    <section id="page-wiki" class="page" aria-labelledby="t-wiki" hidden>
+      <h2 id="t-wiki" class="page-title">NW Wiki</h2>
+      <p class="page-desc">벤더를 고르고 궁금한 설정을 물어보세요. 벤더별 명령어와 다른 벤더 비교, 참고 링크를 함께 답합니다.</p>
+
+      <article class="card">
+        <div class="card-head wiki-head">
+          <label class="inline">벤더
+            <select id="wiki-vendor" aria-label="Q&A 벤더"></select>
+          </label>
+        </div>
+        <div class="chips" id="wiki-chips" aria-label="자주 묻는 질문"></div>
+      </article>
+
+      <div class="split">
+        <article class="card">
+          <div class="card-head"><h3>문의</h3></div>
+          <textarea id="wiki-q" class="qa" placeholder="예) LACP로 업링크 2개를 묶으려면 어떻게 설정하나요?"></textarea>
+          <div class="card-foot">
+            <span class="hint">Ctrl + Enter 로 보내기</span>
+            <button type="button" class="btn primary" id="btn-ask">질문하기</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>자동답변</h3></div>
+          <div id="wiki-a" class="answer" aria-live="polite">
+            <p class="muted">질문을 보내면 답변이 여기에 표시됩니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────── FOOTER ───────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong id="ft-company">smart change</strong>
+        <span>문의: <a id="ft-email" href="mailto:s_chang@smartchange.com">s_chang@smartchange.com</a></span>
+        <span class="muted" id="ft-copy"></span>
+      </div>
+      <div class="footer-col">
+        <strong>규정 준수 사항</strong>
+        <ul id="ft-compliance"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

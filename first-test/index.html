@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>안녕하세요, 클로드코드!</title>
+  <link rel="stylesheet" href="../common/site-nav.css">
+  <script src="../common/site-nav.js" data-root="../"></script>
+  <style>html.sn-flow body { padding-top: calc(var(--sn-h) + 6vh); }</style>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 6vh;
+      box-sizing: border-box;
+      overflow: hidden;
+      background-color: #DDE8F2;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    /* ── 계절 배경 레이어 ── */
+    .layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      visibility: hidden;
+    }
+    .layer.active {
+      visibility: visible;
+    }
+    /* 다음 계절: 왼쪽에서 오른쪽으로 부드럽게 번지며 나타남 */
+    .layer.entering {
+      visibility: visible;
+      z-index: -2;
+      -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+              mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+      -webkit-mask-size: 250% 100%;
+              mask-size: 250% 100%;
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+      animation: wipe 1.2s ease-in-out forwards;
+    }
+    @keyframes wipe {
+      from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+      to   { -webkit-mask-position: 0 0;    mask-position: 0 0; }
+    }
+    .layer svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── 날리는 효과 (눈, 꽃잎, 낙엽) ── */
+    .fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-size: 240px 240px;
+      animation: fall 12s linear infinite;
+      opacity: 0.9;
+    }
+    .fx.far {
+      background-size: 160px 160px;
+      animation: fall-far 20s linear infinite;
+      opacity: 0.6;
+      filter: blur(1px);
+    }
+    @keyframes fall {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 240px; }
+    }
+    @keyframes fall-far {
+      from { background-position: 0 0; }
+      to   { background-position: -40px 160px; }
+    }
+    .fx.snow {
+      background-image:
+        radial-gradient(4px 4px at 20px 30px, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 80px 120px, #fff 50%, transparent 51%),
+        radial-gradient(5px 5px at 150px 60px, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 200px 170px, #fff 50%, transparent 51%),
+        radial-gradient(4px 4px at 110px 200px, #fff 50%, transparent 51%);
+    }
+    .fx.petals {
+      background-image:
+        radial-gradient(7px 4px at 20px 30px, #F8BBD0 50%, transparent 51%),
+        radial-gradient(5px 3px at 90px 130px, #F48FB1 50%, transparent 51%),
+        radial-gradient(7px 5px at 160px 50px, #FCE4EC 50%, transparent 51%),
+        radial-gradient(6px 4px at 210px 180px, #F8BBD0 50%, transparent 51%);
+    }
+    .fx.leaves {
+      background-image:
+        radial-gradient(8px 5px at 30px 40px, #E65100 50%, transparent 51%),
+        radial-gradient(7px 4px at 100px 150px, #FF8F00 50%, transparent 51%),
+        radial-gradient(8px 5px at 170px 70px, #C62828 50%, transparent 51%),
+        radial-gradient(6px 4px at 215px 200px, #F9A825 50%, transparent 51%);
+    }
+
+    /* ── 글자 + 시계 ── */
+    main {
+      text-align: center;
+      padding: 2rem 2.5rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 32px rgba(30, 60, 90, 0.15);
+      margin: 0 1rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      color: #1A3550;
+    }
+    #clock {
+      margin: 1.5rem 0 0;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: #2E4A66;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fx { animation: none !important; }
+      .layer.entering { animation-duration: 0.01s; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 공용 나무 모양 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="pine">
+        <rect x="-6" y="0" width="12" height="30" fill="#5B4636"/>
+        <polygon points="0,-120 -40,-40 40,-40" fill="#2F6B4F"/>
+        <polygon points="0,-90 -55,10 55,10" fill="#285E45"/>
+      </g>
+      <g id="pine-snow">
+        <use href="#pine"/>
+        <polygon points="0,-120 -18,-84 18,-84" fill="#FFFFFF"/>
+        <polygon points="-40,-40 -22,-52 0,-44 22,-52 40,-40 20,-36 -20,-36" fill="#FFFFFF"/>
+        <polygon points="-55,10 -30,-4 0,4 30,-4 55,10 25,14 -25,14" fill="#FFFFFF"/>
+      </g>
+      <g id="blossom">
+        <rect x="-7" y="-50" width="14" height="80" fill="#6B4A32"/>
+        <circle cx="0" cy="-85" r="50" fill="#F8BBD0"/>
+        <circle cx="-38" cy="-60" r="34" fill="#F48FB1"/>
+        <circle cx="38" cy="-60" r="34" fill="#F8BBD0"/>
+        <circle cx="0" cy="-122" r="32" fill="#FCE4EC"/>
+      </g>
+      <g id="maple">
+        <rect x="-7" y="-50" width="14" height="80" fill="#5D3A22"/>
+        <circle cx="0" cy="-85" r="50" fill="#E65100"/>
+        <circle cx="-38" cy="-60" r="34" fill="#C62828"/>
+        <circle cx="38" cy="-60" r="34" fill="#FF8F00"/>
+        <circle cx="0" cy="-122" r="32" fill="#F9A825"/>
+      </g>
+
+      <!-- 아이들: 옷 색은 use의 color로 지정 (발끝이 원점) -->
+      <g id="head">
+        <circle r="13" fill="#F2C9A0"/>
+        <path d="M-13 -1 A13 13 0 0 1 13 -1 Z" fill="#4E342E"/>
+      </g>
+      <g id="head-hat">
+        <circle r="13" fill="#F2C9A0"/>
+        <path d="M-14 -2 A14 14 0 0 1 14 -2 Z" fill="currentColor"/>
+        <circle cy="-15" r="4" fill="#FFFFFF"/>
+      </g>
+      <g id="kid-run" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -42 L-14 -20 L-26 -4" stroke="#37474F" stroke-width="9"/>
+        <path d="M0 -42 L16 -24 L14 0" stroke="#37474F" stroke-width="9"/>
+        <path d="M4 -70 L-12 -56 L-20 -64" stroke="currentColor" stroke-width="7"/>
+        <path d="M0 -42 L6 -76" stroke="currentColor" stroke-width="20"/>
+        <path d="M6 -70 L22 -58 L32 -68" stroke="currentColor" stroke-width="7"/>
+        <use href="#head" x="10" y="-94"/>
+      </g>
+      <g id="kid-kick" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -42 L-4 -20 L-6 0" stroke="#37474F" stroke-width="9"/>
+        <path d="M0 -42 L24 -30 L38 -34" stroke="#37474F" stroke-width="9"/>
+        <path d="M0 -70 L-20 -60 L-30 -66" stroke="currentColor" stroke-width="7"/>
+        <path d="M0 -42 L-2 -76" stroke="currentColor" stroke-width="20"/>
+        <path d="M0 -70 L18 -62 L28 -54" stroke="currentColor" stroke-width="7"/>
+        <use href="#head" x="-2" y="-94"/>
+      </g>
+      <g id="kid-racket" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -42 L-10 -20 L-12 0" stroke="#37474F" stroke-width="9"/>
+        <path d="M0 -42 L10 -20 L14 0" stroke="#37474F" stroke-width="9"/>
+        <path d="M2 -70 L-16 -56" stroke="currentColor" stroke-width="7"/>
+        <path d="M0 -42 L2 -76" stroke="currentColor" stroke-width="20"/>
+        <path d="M2 -70 L20 -84 L24 -96" stroke="currentColor" stroke-width="7"/>
+        <path d="M24 -96 L28 -107" stroke="#795548" stroke-width="3"/>
+        <ellipse cx="30" cy="-118" rx="8" ry="11" stroke="#424242" stroke-width="3" fill="rgba(255,255,255,0.5)"/>
+        <use href="#head" x="4" y="-94"/>
+      </g>
+      <g id="kid-ski" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-40 2 L52 2 L58 -4" stroke="#1565C0" stroke-width="5"/>
+        <path d="M30 -48 L-8 2" stroke="#616161" stroke-width="3"/>
+        <path d="M0 -38 L14 -20 L4 0" stroke="#37474F" stroke-width="9"/>
+        <path d="M0 -38 L18 -18 L10 0" stroke="#37474F" stroke-width="9"/>
+        <path d="M0 -38 L16 -68" stroke="currentColor" stroke-width="20"/>
+        <path d="M14 -62 L30 -48" stroke="currentColor" stroke-width="7"/>
+        <use href="#head-hat" x="22" y="-84"/>
+      </g>
+      <g id="kid-sled" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-40 -6 L38 -6" stroke="#8D6E63" stroke-width="8"/>
+        <path d="M-30 -6 L-30 2 M28 -6 L28 2" stroke="#5D4037" stroke-width="3"/>
+        <path d="M-44 2 L40 2 Q54 2 52 -12" stroke="#5D4037" stroke-width="4"/>
+        <path d="M-10 -18 L20 -16 L30 -12" stroke="#37474F" stroke-width="9"/>
+        <path d="M-12 -18 L-16 -50" stroke="currentColor" stroke-width="20"/>
+        <path d="M-14 -44 L8 -30" stroke="currentColor" stroke-width="7"/>
+        <path d="M8 -30 Q30 -24 52 -12" stroke="#5D4037" stroke-width="2"/>
+        <use href="#head-hat" x="-16" y="-66"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- 겨울 -->
+  <div class="layer active" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="w-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9DB9D5"/>
+          <stop offset="0.6" stop-color="#D3E1EE"/>
+          <stop offset="1" stop-color="#EEF3F8"/>
+        </linearGradient>
+        <linearGradient id="w-hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset="1" stop-color="#E3ECF5"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#w-sky)"/>
+      <path d="M0 520 L180 330 L320 450 L500 260 L680 440 L820 340 L1000 480 L1180 290 L1360 430 L1500 350 L1600 420 L1600 900 L0 900 Z" fill="#B4C7DA"/>
+      <path d="M140 372 L180 330 L222 368 L200 360 L180 375 L160 365 Z" fill="#FFFFFF"/>
+      <path d="M450 305 L500 260 L552 310 L525 300 L500 318 L478 302 Z" fill="#FFFFFF"/>
+      <path d="M1130 340 L1180 290 L1232 342 L1205 332 L1180 350 L1155 334 Z" fill="#FFFFFF"/>
+      <path d="M780 372 L820 340 L860 372 L838 366 L820 380 L800 366 Z" fill="#FFFFFF"/>
+      <path d="M0 640 C250 560 450 600 700 620 C950 640 1150 560 1600 600 L1600 900 L0 900 Z" fill="#E6EEF6"/>
+      <g opacity="0.75">
+        <use href="#pine-snow" transform="translate(220 620) scale(0.5)"/>
+        <use href="#pine-snow" transform="translate(280 610) scale(0.42)"/>
+        <use href="#pine-snow" transform="translate(1250 590) scale(0.5)"/>
+        <use href="#pine-snow" transform="translate(1320 600) scale(0.4)"/>
+        <use href="#pine-snow" transform="translate(900 625) scale(0.38)"/>
+      </g>
+      <path d="M0 760 C300 680 600 720 850 750 C1100 780 1350 700 1600 730 L1600 900 L0 900 Z" fill="url(#w-hill)"/>
+      <use href="#pine-snow" transform="translate(110 760)"/>
+      <use href="#pine-snow" transform="translate(200 775) scale(0.8)"/>
+      <use href="#pine-snow" transform="translate(1440 740) scale(1.05)"/>
+      <use href="#pine-snow" transform="translate(1530 755) scale(0.85)"/>
+
+      <!-- 겨울 운동: 스키, 썰매 -->
+      <g transform="translate(560 806)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; 70 6; 0 0" dur="4s" repeatCount="indefinite"/>
+          <use href="#kid-ski" style="color:#E53935"/>
+        </g>
+      </g>
+      <g transform="translate(960 818)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; -60 0; 0 0" dur="5s" repeatCount="indefinite"/>
+          <use href="#kid-sled" style="color:#1E88E5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="fx snow far"></div>
+    <div class="fx snow"></div>
+  </div>
+
+  <!-- 봄 -->
+  <div class="layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sp-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#A9D8F2"/>
+          <stop offset="0.65" stop-color="#E3F3FB"/>
+          <stop offset="1" stop-color="#FDF6F8"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sp-sky)"/>
+      <circle cx="1350" cy="150" r="60" fill="#FFF8D6" opacity="0.9"/>
+      <path d="M0 520 C200 420 380 470 560 430 C760 390 900 470 1100 420 C1300 370 1450 440 1600 410 L1600 900 L0 900 Z" fill="#B7DDB0"/>
+      <path d="M0 640 C250 570 450 610 700 625 C950 640 1150 570 1600 605 L1600 900 L0 900 Z" fill="#A5D594"/>
+      <g opacity="0.8">
+        <use href="#blossom" transform="translate(240 625) scale(0.45)"/>
+        <use href="#blossom" transform="translate(320 615) scale(0.38)"/>
+        <use href="#blossom" transform="translate(1240 595) scale(0.45)"/>
+        <use href="#blossom" transform="translate(900 630) scale(0.35)"/>
+      </g>
+      <path d="M0 760 C300 690 600 725 850 750 C1100 780 1350 705 1600 730 L1600 900 L0 900 Z" fill="#8CC97A"/>
+      <use href="#blossom" transform="translate(120 770)"/>
+      <use href="#blossom" transform="translate(240 790) scale(0.75)"/>
+      <use href="#blossom" transform="translate(1450 750) scale(1.05)"/>
+
+      <!-- 봄 운동: 줄넘기, 달리기 -->
+      <g transform="translate(640 808)">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#43A047">
+          <animateTransform attributeName="transform" type="translate" values="0 0; 0 -16; 0 0" dur="0.6s" repeatCount="indefinite"/>
+          <path stroke="#E53935" stroke-width="3" d="M-28 -50 C-44 -150 44 -150 28 -50">
+            <animate attributeName="d" values="M-28 -50 C-44 -150 44 -150 28 -50; M-28 -50 C-44 36 44 36 28 -50; M-28 -50 C-44 -150 44 -150 28 -50" dur="0.6s" repeatCount="indefinite"/>
+          </path>
+          <path d="M0 -42 L-6 -18 L-4 0" stroke="#37474F" stroke-width="9"/>
+          <path d="M0 -42 L6 -18 L4 0" stroke="#37474F" stroke-width="9"/>
+          <path d="M0 -42 L0 -76" stroke="currentColor" stroke-width="20"/>
+          <path d="M0 -70 L-18 -54 L-28 -50 M0 -70 L18 -54 L28 -50" stroke="currentColor" stroke-width="7"/>
+          <use href="#head" y="-94"/>
+        </g>
+      </g>
+      <g transform="translate(920 810)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; 0 -6; 0 0" dur="0.4s" repeatCount="indefinite"/>
+          <use href="#kid-run" style="color:#1E88E5"/>
+        </g>
+      </g>
+      <g transform="translate(1030 816)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; 0 -6; 0 0" dur="0.4s" begin="0.2s" repeatCount="indefinite"/>
+          <use href="#kid-run" style="color:#FB8C00"/>
+        </g>
+      </g>
+    </svg>
+    <div class="fx petals far"></div>
+    <div class="fx petals"></div>
+  </div>
+
+  <!-- 여름 -->
+  <div class="layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="su-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3FA3E0"/>
+          <stop offset="0.7" stop-color="#A8DCF7"/>
+          <stop offset="1" stop-color="#E6F6FD"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#su-sky)"/>
+      <circle cx="1330" cy="160" r="90" fill="#FFE082" opacity="0.5"/>
+      <circle cx="1330" cy="160" r="65" fill="#FFD54F"/>
+      <g fill="#FFFFFF" opacity="0.95">
+        <ellipse cx="300" cy="170" rx="110" ry="38"/>
+        <ellipse cx="360" cy="145" rx="70" ry="42"/>
+        <ellipse cx="820" cy="110" rx="90" ry="30"/>
+        <ellipse cx="870" cy="92" rx="55" ry="32"/>
+      </g>
+      <path d="M0 520 L180 350 L320 450 L500 280 L680 440 L820 350 L1000 480 L1180 310 L1360 430 L1500 360 L1600 420 L1600 900 L0 900 Z" fill="#4E9A62"/>
+      <path d="M0 640 C250 560 450 600 700 620 C950 640 1150 560 1600 600 L1600 900 L0 900 Z" fill="#66B85E"/>
+      <g opacity="0.85">
+        <use href="#pine" transform="translate(220 620) scale(0.5)"/>
+        <use href="#pine" transform="translate(280 610) scale(0.42)"/>
+        <use href="#pine" transform="translate(1250 590) scale(0.5)"/>
+        <use href="#pine" transform="translate(1320 600) scale(0.4)"/>
+        <use href="#pine" transform="translate(900 625) scale(0.38)"/>
+      </g>
+      <path d="M0 760 C300 680 600 720 850 750 C1100 780 1350 700 1600 730 L1600 900 L0 900 Z" fill="#4FA548"/>
+      <use href="#pine" transform="translate(110 760)"/>
+      <use href="#pine" transform="translate(200 775) scale(0.8)"/>
+      <use href="#pine" transform="translate(1440 740) scale(1.05)"/>
+      <use href="#pine" transform="translate(1530 755) scale(0.85)"/>
+
+      <!-- 여름 운동: 축구 -->
+      <use href="#kid-kick" transform="translate(620 812)" style="color:#E53935"/>
+      <use href="#kid-kick" transform="translate(950 812) scale(-1 1)" style="color:#FDD835"/>
+      <g transform="translate(668 790)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; 127 -70; 254 0; 127 -70; 0 0" dur="3s" repeatCount="indefinite"/>
+          <circle r="11" fill="#FFFFFF" stroke="#212121" stroke-width="2"/>
+          <path d="M-4 -3 L0 -7 L4 -3 L3 2 L-3 2 Z" fill="#212121"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 가을 -->
+  <div class="layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="au-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8FB8DA"/>
+          <stop offset="0.6" stop-color="#F3D9B5"/>
+          <stop offset="1" stop-color="#FBEBD3"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#au-sky)"/>
+      <path d="M0 520 L180 340 L320 450 L500 270 L680 440 L820 345 L1000 480 L1180 300 L1360 430 L1500 355 L1600 420 L1600 900 L0 900 Z" fill="#B9774A"/>
+      <path d="M0 640 C250 560 450 600 700 620 C950 640 1150 560 1600 600 L1600 900 L0 900 Z" fill="#D69A55"/>
+      <g opacity="0.8">
+        <use href="#maple" transform="translate(240 625) scale(0.45)"/>
+        <use href="#maple" transform="translate(320 615) scale(0.38)"/>
+        <use href="#maple" transform="translate(1240 595) scale(0.45)"/>
+        <use href="#maple" transform="translate(900 630) scale(0.35)"/>
+      </g>
+      <path d="M0 760 C300 690 600 725 850 750 C1100 780 1350 705 1600 730 L1600 900 L0 900 Z" fill="#C98B45"/>
+      <use href="#maple" transform="translate(120 770)"/>
+      <use href="#maple" transform="translate(240 790) scale(0.75)"/>
+      <use href="#maple" transform="translate(1450 750) scale(1.05)"/>
+
+      <!-- 가을 운동: 배드민턴 -->
+      <use href="#kid-racket" transform="translate(620 812)" style="color:#5E35B1"/>
+      <use href="#kid-racket" transform="translate(980 812) scale(-1 1)" style="color:#00897B"/>
+      <g transform="translate(650 694)">
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0; 150 -110; 300 0; 150 -110; 0 0" dur="2.4s" repeatCount="indefinite"/>
+          <path d="M0 0 L-8 -12 L8 -12 Z" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+          <circle r="4" fill="#FFFFFF" stroke="#616161" stroke-width="1.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="fx leaves far"></div>
+    <div class="fx leaves"></div>
+  </div>
+
+  <main>
+    <h1>안녕하세요, 클로드코드!</h1>
+    <p id="clock"></p>
+  </main>
+
+  <script>
+    // 시계
+    const clock = document.getElementById("clock");
+    function updateClock() {
+      clock.textContent = new Date().toLocaleString("ko-KR", {
+        year: "numeric", month: "long", day: "numeric", weekday: "short",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 움직임 줄이기 설정이면 아이들 애니메이션 정지
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".layer svg").forEach(s => s.pauseAnimations());
+    }
+
+    // 계절 배경: 겨울 → 봄 → 여름 → 가을, 2초마다 왼쪽에서 오른쪽으로 전환
+    const layers = Array.from(document.querySelectorAll(".layer"));
+    let current = 0;
+
+    function finish(prev, next) {
+      prev.classList.remove("active");
+      next.classList.remove("entering");
+      next.classList.add("active");
+    }
+
+    setInterval(() => {
+      // 이전 전환이 아직 끝나지 않았다면 마무리
+      const pending = layers.find(l => l.classList.contains("entering"));
+      if (pending) {
+        layers.forEach(l => l !== pending && l.classList.remove("active"));
+        pending.classList.remove("entering");
+        pending.classList.add("active");
+      }
+
+      const prev = layers[current];
+      const nextIndex = (current + 1) % layers.length;
+      const next = layers[nextIndex];
+
+      next.classList.add("entering");
+      next.addEventListener("animationend", function onEnd(e) {
+        if (e.target !== next || e.animationName !== "wipe") return;
+        next.removeEventListener("animationend", onEnd);
+        if (next.classList.contains("entering")) finish(prev, next);
+      });
+      current = nextIndex;
+    }, 2000);
+  </script>
+</body>
+</html>

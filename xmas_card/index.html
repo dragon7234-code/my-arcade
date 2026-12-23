@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Christmas video card — Santa's sleigh over a snowy European fir forest">
+  <meta name="theme-color" content="#03071a">
+  <title>Merry Christmas &amp; Happy New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/card.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <canvas id="c" role="img"
+      aria-label="Santa's sleigh flies over a snowy fir forest, leaving starlight footprints. Merry Christmas! Happy New Year!">
+    </canvas>
+  </main>
+
+  <nav class="menu" aria-label="카드 메뉴">
+    <button type="button" data-open="share">✦ 카드 퍼가기</button>
+    <button type="button" data-open="guestbook">✎ 방명록</button>
+  </nav>
+
+  <dialog id="share" class="panel" aria-labelledby="share-title">
+    <header>
+      <h2 id="share-title">카드 퍼가기</h2>
+      <button type="button" class="close" aria-label="닫기">×</button>
+    </header>
+    <div class="share-actions">
+      <button type="button" data-act="copy-link">🔗 링크 복사</button>
+      <button type="button" data-act="native-share" hidden>📤 공유하기</button>
+      <a id="mp4" class="btn" href="xmas_card.mp4" download hidden>🎬 영상(MP4) 받기</a>
+    </div>
+    <label class="field">
+      <span>웹페이지·블로그에 넣기 (iframe 코드)</span>
+      <textarea id="embed" rows="3" readonly></textarea>
+    </label>
+    <button type="button" data-act="copy-embed">📋 삽입 코드 복사</button>
+    <p class="status" role="status"></p>
+  </dialog>
+
+  <dialog id="guestbook" class="panel" aria-labelledby="gb-title">
+    <header>
+      <h2 id="gb-title">방명록</h2>
+      <button type="button" class="close" aria-label="닫기">×</button>
+    </header>
+    <form id="gb-form" autocomplete="off">
+      <input name="name" maxlength="20" placeholder="이름" required>
+      <textarea name="message" maxlength="200" rows="3" placeholder="따뜻한 성탄 인사를 남겨 주세요 (200자)" required></textarea>
+      <div class="row">
+        <small class="count">0 / 200</small>
+        <button type="submit">별빛 남기기 ✦</button>
+      </div>
+    </form>
+    <p class="status" role="status"></p>
+    <ol id="gb-list" class="gb-list"></ol>
+  </dialog>
+
+  <p id="hint" class="hud">
+    <kbd>F</kbd> 전체화면 · <kbd>M</kbd> 사운드 · <kbd>Space</kbd> 일시정지
+  </p>
+  <p id="sound" class="hud toast" aria-live="polite"></p>
+
+  <noscript><p class="nojs">Merry Christmas! &amp; Happy New Year! — 이 카드는 JavaScript가 필요합니다.</p></noscript>
+</body>
+</html>

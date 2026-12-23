@@ -1,0 +1,13 @@
+{
+  "name": "Smart Change Network",
+  "short_name": "SCN",
+  "description": "이기종 네트워크 장비 설정 자동 변환 서비스",
+  "start_url": "/#migration",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#0f2747",
+  "lang": "ko",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

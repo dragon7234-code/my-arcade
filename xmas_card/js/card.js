@@ -636,7 +636,8 @@ function renderFrame(dt) {
       const gx = xs + (xe - xs) * u;
       const gy = yAt(u) + Math.sin(t * 1.8) * 5 * s;
       const du = 0.01;
-      const tilt = clamp(Math.atan2(yAt(u + du) - yAt(u), (xe - xs) * du), -0.25, 0.25);
+      // 좌우 반전(scale(dir))된 좌표계 기준으로 기울기 계산: 방향과 무관하게 진행 방향을 따라 부드럽게 기울어짐
+      const tilt = clamp(Math.atan2(dir * (yAt(u + du) - yAt(u)), Math.abs(xe - xs) * du), -0.25, 0.25);
       team = { gx, gy, dir, tilt, S, u };
 
       // 썰매 날과 사슴 발 아래로 별가루

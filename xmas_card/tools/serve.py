@@ -170,6 +170,10 @@ def lan_ip() -> str:
 
 
 def main() -> int:
+    # Windows 콘솔(cp949 등)에서 출력할 수 없는 문자가 있어도 서버가 죽지 않도록
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description="크리스마스 영상 카드 상영기 + 방명록 서버")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--lan", action="store_true", help="같은 네트워크의 다른 기기에서도 접속 허용")
@@ -206,7 +210,7 @@ def main() -> int:
 
     try:
         # Edge/Chrome 실행 파일은 창을 띄운 뒤 바로 종료되므로 브라우저 프로세스를 기다리지 않음
-        print("서버 실행 중 — 종료하려면 이 터미널에서 Ctrl+C")
+        print("서버 실행 중 - 종료하려면 이 터미널에서 Ctrl+C")
         while True:
             time.sleep(3600)
     except KeyboardInterrupt:

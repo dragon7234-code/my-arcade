@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="일월오봉도: 해와 달, 다섯 봉우리, 소나무, 폭포, 물결">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a5c"/>
+      <stop offset="1" stop-color="#2c5476"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e8f6e"/>
+      <stop offset=".6" stop-color="#1d6b52"/>
+      <stop offset="1" stop-color="#134a3a"/>
+    </linearGradient>
+    <g id="pine">
+      <rect x="-4" y="0" width="8" height="70" fill="#8a3b22"/>
+      <g fill="#1d5a36">
+        <ellipse cx="0" cy="4" rx="26" ry="9"/><ellipse cx="-16" cy="22" rx="20" ry="7"/>
+        <ellipse cx="16" cy="36" rx="20" ry="7"/><ellipse cx="-10" cy="50" rx="18" ry="6"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- 달(왼쪽, 흰색) · 해(오른쪽, 붉은색) -->
+  <circle cx="230" cy="70" r="34" fill="#f4f1e6"/>
+  <circle cx="970" cy="70" r="34" fill="#d63a2a"/>
+
+  <!-- 다섯 봉우리 -->
+  <g fill="url(#peak)" stroke="#0e3a2d" stroke-width="2">
+    <path d="M170 250 L300 120 L430 250z"/>
+    <path d="M330 250 L460 90 L590 250z"/>
+    <path d="M460 250 L600 40 L740 250z"/>
+    <path d="M610 250 L740 90 L870 250z"/>
+    <path d="M770 250 L900 120 L1030 250z"/>
+  </g>
+  <g stroke="#bfe3cf" stroke-width="2" opacity=".55" fill="none">
+    <path d="M300 120 L280 170 M460 90 L438 150 M600 40 L578 110 M600 40 L622 110 M740 90 L762 150 M900 120 L920 170"/>
+  </g>
+
+  <!-- 폭포 -->
+  <g stroke="#e8f4fa" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path d="M395 200 V255"/><path d="M805 200 V255"/>
+  </g>
+
+  <!-- 소나무 -->
+  <use href="#pine" x="90" y="180"/>
+  <use href="#pine" x="140" y="196"/>
+  <use href="#pine" x="1060" y="196"/>
+  <use href="#pine" x="1110" y="180"/>
+
+  <!-- 물결 -->
+  <rect y="250" width="1200" height="50" fill="#244e78"/>
+  <g fill="none" stroke="#dbeefa" stroke-width="2.6" stroke-linecap="round">
+    <path d="M0 262 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+    <path d="M20 280 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" opacity=".7"/>
+    <path d="M0 296 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" opacity=".5"/>
+  </g>
+</svg>

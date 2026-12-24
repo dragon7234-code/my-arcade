@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="성씨와 돌림자, 생년월일시로 한자 이름을 추천하고 토정비결·MBTI·직업·바이오리듬을 보는 재미용 작명 서비스">
+<title>십장생 작명소 — 성명학 × 토정비결 × MBTI</title>
+<link rel="stylesheet" href="../common/site-nav.css">
+<link rel="stylesheet" href="css/style.css?v=20261224171928">
+<script src="../common/site-nav.js" data-root="../" data-current="works"></script>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-art" src="img/sipjangsaeng.svg" alt="십장생도: 해, 구름, 산, 물, 바위, 소나무, 학, 사슴, 거북, 불로초">
+  <div class="hero-text">
+    <p class="hero-kicker">성명학 · 토정비결 · MBTI</p>
+    <h1>십장생 작명소</h1>
+    <p class="hero-sub">성씨와 돌림자, 생년월일시로 오래도록 복된 이름을 찾아 드립니다</p>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="메뉴">
+  <button role="tab" id="tab-name" aria-controls="panel-name" aria-selected="true"><span aria-hidden="true">✍️</span><b>이름 추천</b></button>
+  <button role="tab" id="tab-fortune" aria-controls="panel-fortune" aria-selected="false" tabindex="-1"><span aria-hidden="true">📜</span><b>토정비결<span class="long">·MBTI</span></b></button>
+  <button role="tab" id="tab-career" aria-controls="panel-career" aria-selected="false" tabindex="-1"><span aria-hidden="true">🧭</span><b>풀이<span class="long">·직업</span></b></button>
+  <button role="tab" id="tab-bio" aria-controls="panel-bio" aria-selected="false" tabindex="-1"><span aria-hidden="true">〰️</span><b>바이오리듬</b></button>
+</nav>
+
+<main class="wrap">
+  <div class="current-name" id="currentName" hidden></div>
+
+  <!-- ① 이름 추천 -->
+  <section class="panel" id="panel-name" role="tabpanel" aria-labelledby="tab-name">
+    <form class="card form" id="nameForm" novalidate>
+      <h2>① 기본 정보</h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="surname">성씨 <small id="surCount" class="sub"></small></label>
+          <input type="search" id="surSearch" class="sur-search" placeholder="🔍 성씨 검색 (예: 남궁, 張, ㅈ)" autocomplete="off" aria-label="성씨 검색">
+          <select id="surname" required></select>
+        </div>
+        <fieldset class="field">
+          <legend>성별</legend>
+          <div class="seg">
+            <label><input type="radio" name="gender" value="m" checked><span>남자</span></label>
+            <label><input type="radio" name="gender" value="f"><span>여자</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <fieldset class="field dolrim-box">
+        <legend>돌림자(항렬자) <small id="dolrimHint"></small></legend>
+
+        <div class="chips" id="dolrimChips"></div>
+
+        <div class="etc-box" id="etcBox">
+          <p class="sub-h">✏️ 기타 돌림자 직접 입력 <small>한글을 입력하면 음이 같은 한자가 자동으로 뜹니다. 한자 옆 [가운데]나 [끝]을 누르면 그 위치로 반영됩니다.</small></p>
+        <div class="etc-row">
+          <div class="etc-combo">
+            <input type="text" id="etcInput" class="txt etc-input" maxlength="2" placeholder="한글 (예: 섭)" autocomplete="off"
+              role="combobox" aria-label="기타 돌림자 한글 입력" aria-autocomplete="list" aria-expanded="false" aria-controls="etcPop">
+            <ul class="etc-pop" id="etcPop" role="listbox" aria-label="한자 후보" hidden></ul>
+          </div>
+          <span class="etc-arrow" aria-hidden="true">→</span>
+          <div class="chips etc-cands" id="etcCands"></div>
+          <span class="etc-arrow" aria-hidden="true">→</span>
+          <div class="seg etc-pos" id="etcPosWrap" role="radiogroup" aria-label="기타 돌림자 위치">
+            <label><input type="radio" name="etcPos" value="mid"><span data-pos-label="mid">가운데</span></label>
+            <label><input type="radio" name="etcPos" value="end"><span data-pos-label="end">끝</span></label>
+          </div>
+        </div>
+        </div>
+
+        <p class="sel-dolrim" id="selDolrim" aria-live="polite"></p>
+        <div class="seg seg-sm" id="dolrimPosWrap">
+          <label><input type="radio" name="dolrimPos" value="mid" checked><span data-pos-label="mid">가운데 글자</span></label>
+          <label><input type="radio" name="dolrimPos" value="end"><span data-pos-label="end">끝 글자</span></label>
+        </div>
+      </fieldset>
+
+      <div class="grid2">
+        <fieldset class="field">
+          <legend>생년월일</legend>
+          <div class="seg seg-cal">
+            <label><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+            <label><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+          </div>
+          <input type="date" id="birth" min="1920-01-01" aria-label="양력 생년월일">
+          <div class="lunar-row" id="lunarRow" hidden>
+            <select id="lunY" aria-label="음력 연도"></select>
+            <select id="lunM" aria-label="음력 월"></select>
+            <select id="lunD" aria-label="음력 일"></select>
+            <label class="leap"><input type="checkbox" id="lunLeap"> 윤달</label>
+          </div>
+          <p class="cal-note" id="calNote" aria-live="polite"></p>
+        </fieldset>
+        <label class="field">태어난 시
+          <select id="hour"></select>
+          <small class="sub">처음에는 지금 시각의 시진이 들어 있습니다.</small>
+        </label>
+      </div>
+      <p class="error" id="formError" role="alert"></p>
+      <button class="btn-primary" type="submit">✨ 좋은 이름 추천받기</button>
+    </form>
+
+    <div id="sajuBox"></div>
+    <div id="nameResults" aria-live="polite"></div>
+  </section>
+
+  <!-- ② 토정비결 · MBTI -->
+  <section class="panel" id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune" hidden>
+    <div id="fortuneOut"></div>
+  </section>
+
+  <!-- ③ 성명풀이 · 직업 -->
+  <section class="panel" id="panel-career" role="tabpanel" aria-labelledby="tab-career" hidden>
+    <div id="careerOut"></div>
+  </section>
+
+  <!-- ④ 바이오리듬 -->
+  <section class="panel" id="panel-bio" role="tabpanel" aria-labelledby="tab-bio" hidden>
+    <div class="card">
+      <h2>〰️ 바이오리듬</h2>
+      <div class="grid2">
+        <label class="field">생년월일
+          <input type="date" id="bioBirth" min="1920-01-01">
+        </label>
+        <label class="field">기준 날짜
+          <input type="date" id="bioDate">
+        </label>
+      </div>
+    </div>
+    <div id="bioOut"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img class="foot-art" src="img/obongsan.svg" alt="일월오봉도: 해와 달, 다섯 봉우리, 소나무, 폭포, 물결">
+  <div class="foot-text">
+    <p>십장생 작명소 · 성명학(81수리·음령오행·자원오행)과 토정비결 작괘법을 참고한 재미용 서비스입니다.</p>
+    <p>실제 작명·진로 결정은 전문가 상담과 본인의 뜻을 함께 살피세요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js?v=20261224171928"></script>
+<script src="js/engine.js?v=20261224171928"></script>
+<script src="js/app.js?v=20261224171928"></script>
+</body>
+</html>

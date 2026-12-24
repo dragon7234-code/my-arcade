@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="십장생도: 해, 구름, 산, 물, 바위, 소나무, 학, 사슴, 거북, 불로초">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dfb4"/>
+      <stop offset="1" stop-color="#f8efd9"/>
+    </linearGradient>
+    <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8a7e"/>
+      <stop offset="1" stop-color="#1c5a55"/>
+    </linearGradient>
+    <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb7a3"/>
+      <stop offset="1" stop-color="#3f8a7a"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d7fa6"/>
+      <stop offset="1" stop-color="#1e4e72"/>
+    </linearGradient>
+    <g id="cloud">
+      <path d="M0 20c0-11 9-20 20-20 8 0 14 4 18 10 3-3 7-5 12-5 10 0 18 8 18 18 6 0 11 5 11 11s-5 11-11 11H8C3 45 0 41 0 36z" fill="#fffaf0" stroke="#d9b98a" stroke-width="2"/>
+      <path d="M18 24c4-6 12-6 15 0M44 26c3-5 10-5 13 0" fill="none" stroke="#d9b98a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="crane">
+      <path d="M0 10c14-12 30-12 40 0-10-4-22-3-32 4z" fill="#fff" stroke="#333" stroke-width="1.5"/>
+      <path d="M40 10c14-12 30-12 40 0-10-4-22-3-32 4z" fill="#fff" stroke="#333" stroke-width="1.5" transform="translate(80 0) scale(-1 1)"/>
+      <ellipse cx="40" cy="14" rx="9" ry="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+      <path d="M48 13l16-6" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="64" cy="7" r="2.6" fill="#c0392b"/>
+      <path d="M66 7l8 2" stroke="#7a5a2a" stroke-width="1.6"/>
+      <path d="M32 15l-14 4M33 16l-14 7" stroke="#333" stroke-width="1.3"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#sky)"/>
+
+  <!-- 해 -->
+  <circle cx="1040" cy="78" r="46" fill="#d6402b"/>
+  <circle cx="1040" cy="78" r="56" fill="none" stroke="#e8a33a" stroke-width="3" stroke-dasharray="4 10" opacity=".8"/>
+
+  <!-- 구름 -->
+  <use href="#cloud" x="120" y="34"/>
+  <use href="#cloud" x="420" y="22" transform="scale(1)"/>
+  <use href="#cloud" x="860" y="40"/>
+  <use href="#cloud" x="640" y="70" opacity=".9"/>
+
+  <!-- 학 -->
+  <use href="#crane" x="260" y="70"/>
+  <use href="#crane" x="340" y="110" transform="translate(0 0)"/>
+  <use href="#crane" x="760" y="30"/>
+
+  <!-- 먼 산 -->
+  <path d="M0 230 L90 150 L160 200 L260 110 L360 200 L450 140 L560 220 L680 130 L790 210 L900 150 L1010 220 L1110 160 L1200 210 V320 H0z" fill="url(#mt2)"/>
+  <!-- 가까운 산 -->
+  <path d="M0 260 L120 180 L210 240 L330 160 L430 250 L560 190 L640 250 L760 170 L880 255 L980 200 L1080 250 L1200 190 V320 H0z" fill="url(#mt)"/>
+  <path d="M120 180 L140 215 M330 160 L352 205 M760 170 L782 212 M1200 190 L1170 230" stroke="#bde0cf" stroke-width="3" opacity=".6"/>
+
+  <!-- 물결 -->
+  <rect y="270" width="1200" height="50" fill="url(#sea)"/>
+  <g fill="none" stroke="#cfe6f2" stroke-width="2.4" stroke-linecap="round">
+    <path d="M0 284 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+    <path d="M15 302 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" opacity=".7"/>
+  </g>
+
+  <!-- 바위 -->
+  <path d="M40 300 q-10 -40 30 -60 q40 -10 60 20 q20 30 -10 45z" fill="#8c7a66" stroke="#4a3d30" stroke-width="2"/>
+  <path d="M60 262 q20 -6 34 8 M70 284 q18 -4 30 6" stroke="#4a3d30" stroke-width="1.6" fill="none"/>
+
+  <!-- 소나무 -->
+  <g>
+    <path d="M150 300 C150 250 175 220 160 170 C150 140 175 120 190 100" stroke="#5a3a22" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M165 210 C190 200 210 205 235 190" stroke="#5a3a22" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M160 160 C140 150 120 150 100 140" stroke="#5a3a22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#215c3a">
+      <ellipse cx="195" cy="96" rx="46" ry="14"/>
+      <ellipse cx="240" cy="186" rx="40" ry="12"/>
+      <ellipse cx="98" cy="136" rx="38" ry="12"/>
+      <ellipse cx="200" cy="80" rx="28" ry="10" fill="#2e7a4c"/>
+      <ellipse cx="245" cy="174" rx="26" ry="8" fill="#2e7a4c"/>
+    </g>
+  </g>
+
+  <!-- 사슴 -->
+  <g transform="translate(470 210)" stroke="#5b3a1e" stroke-width="2">
+    <path d="M0 30 q10 -18 50 -14 q14 2 18 -10 l6 -14 6 4 -4 16 q-2 14 -12 20 l0 30 m-12 -28 l2 28 m-44 -32 l-4 32 m-8 -34 l-6 30" fill="#c9883f"/>
+    <path d="M70 -6 l-6 -18 m6 18 l8 -16 m-11 -2 l-6 -10 m14 4 l8 -8" fill="none" stroke-linecap="round"/>
+    <circle cx="16" cy="22" r="3" fill="#fff" stroke="none"/><circle cx="32" cy="20" r="3" fill="#fff" stroke="none"/><circle cx="44" cy="26" r="2.5" fill="#fff" stroke="none"/>
+  </g>
+
+  <!-- 불로초 -->
+  <g transform="translate(600 250)">
+    <path d="M10 30 q0 -20 4 -26 M26 30 q0 -14 -2 -22 M40 30 q2 -18 8 -24" stroke="#7a4a20" stroke-width="3" fill="none"/>
+    <path d="M-6 6 q20 -22 40 0 q-20 -6 -40 0z" fill="#b34a2a"/>
+    <path d="M14 10 q16 -18 32 0 q-16 -5 -32 0z" fill="#d06a2e"/>
+    <path d="M34 8 q14 -16 28 0 q-14 -4 -28 0z" fill="#b34a2a"/>
+  </g>
+
+  <!-- 거북 -->
+  <g transform="translate(900 268)">
+    <ellipse cx="40" cy="16" rx="34" ry="16" fill="#4f7d3a" stroke="#2c4a20" stroke-width="2"/>
+    <path d="M22 6 l18 -4 18 4 4 14 -22 8 -22 -8z" fill="none" stroke="#c8d99a" stroke-width="1.6"/>
+    <ellipse cx="82" cy="14" rx="10" ry="7" fill="#7aa35a" stroke="#2c4a20" stroke-width="2"/>
+    <circle cx="86" cy="12" r="1.6" fill="#222"/>
+    <path d="M8 24 q-14 6 -24 2 q10 6 22 4" fill="#e9f2ff" opacity=".9"/>
+  </g>
+</svg>
